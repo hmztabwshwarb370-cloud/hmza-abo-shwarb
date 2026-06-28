@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأعمال - معرض المشاريع</title>
+<meta name="description" content="صفحة عرض المشاريع من localStorage أو المشاريع الافتراضية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="index.html"><span class="brand-icon">H</span><span>حمزة أبو شوارب</span></a>
+  <button class="menu-toggle">☰</button>
+  <div class="nav-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="blog.html">المقالات</a>
+  </div>
+</nav>
+<main class="section">
+  <div class="section-title reveal">
+    <span>معرض الأعمال</span>
+    <h2>المشاريع</h2>
+    <p>عرض المشاريع المضافة من لوحة التحكم أو المشاريع الافتراضية إذا لم توجد بيانات في localStorage.</p>
+  </div>
+  <div class="filter-bar reveal" id="portfolioFilter">
+    <button class="filter-btn active" data-filter="all">الكل</button>
+    <button class="filter-btn" data-filter="web">مواقع</button>
+    <button class="filter-btn" data-filter="store">متاجر</button>
+    <button class="filter-btn" data-filter="dashboard">لوحات تحكم</button>
+    <button class="filter-btn" data-filter="landing">صفحات هبوط</button>
+  </div>
+  <div id="portfolioList" class="project-list reveal"></div>
+</main>
+<footer><p>© 2026 حمزة أبو شوارب - Web Systems & AI Solutions</p></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

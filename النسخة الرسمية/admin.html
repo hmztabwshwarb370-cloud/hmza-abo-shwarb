@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المدونة</title>
+<meta name="description" content="لوحة تحكم لإدارة المشاريع والمقالات بدون باك إند.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="index.html"><span class="brand-icon">H</span><span>حمزة أبو شوارب</span></a>
+  <button class="menu-toggle">☰</button>
+  <div class="nav-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="portfolio.html">الأعمال</a>
+    <a href="blog.html">المقالات</a>
+  </div>
+</nav>
+<main class="section admin-page">
+  <div class="section-title reveal">
+    <span>لوحة التحكم</span>
+    <h2>لوحة تحكم المدونة</h2>
+    <p>أضف وحرّر المشاريع والمقالات مباشرة من المتصفح مع حفظ البيانات في localStorage.</p>
+  </div>
+
+  <div id="adminError" class="admin-blocked reveal">
+    <h3>غير مصرح بالدخول</h3>
+    <p>كلمة المرور غير صحيحة أو لم يتم إدخالها. اغلق الصفحة وحاول مرة أخرى.</p>
+  </div>
+
+  <div class="admin-wrapper reveal">
+    <section class="admin-section">
+      <div class="section-title">
+        <span>إدارة المشاريع</span>
+        <h2>قسم إدارة المشاريع</h2>
+      </div>
+      <div class="admin-grid">
+        <div class="admin-panel glass-card">
+          <h3>نموذج إضافة المشروع</h3>
+          <form id="projectForm" class="admin-form">
+            <input type="hidden" id="projectId" value="">
+            <div class="field-group"><label for="projectName">اسم المشروع</label><input id="projectName" type="text" required placeholder="مثال: نظام متجر إلكتروني"></div>
+            <div class="field-group"><label for="projectDescription">وصف المشروع</label><textarea id="projectDescription" rows="4" required placeholder="اكتب وصفًا مختصرًا عن المشروع"></textarea></div>
+            <div class="field-group"><label for="projectCategory">التصنيف</label><select id="projectCategory" required>
+              <option value="web">مواقع</option>
+              <option value="store">متاجر</option>
+              <option value="dashboard">لوحات تحكم</option>
+              <option value="landing">صفحات هبوط</option>
+            </select></div>
+            <div class="field-group"><label for="projectTech">التقنيات المستخدمة</label><input id="projectTech" type="text" required placeholder="مثال: HTML, CSS, JavaScript"></div>
+              <div class="field-group"><label for="projectImageFile">رفع صورة المشروع من الجهاز (اختياري)</label><input id="projectImageFile" type="file" accept="image/*"><small class="hint">يمكنك رفع صورة من الجهاز أو وضع رابط صورة في الحقل التالي.</small></div>
+              <div class="field-group"><label for="projectImage">رابط صورة المشروع (اختياري)</label><input id="projectImage" type="url" placeholder="https://example.com/image.jpg"></div>
+              <div class="field-group"><label for="projectLink">رابط عرض المشروع (اختياري)</label><input id="projectLink" type="url" placeholder="https://example.com/project"></div>
+            <div class="action-row"><button type="submit" class="btn btn-primary">إضافة المشروع</button><button type="button" id="projectCancel" class="btn btn-outline">إلغاء التعديل</button></div>
+          </form>
+        </div>
+        <div class="admin-card glass-card">
+          <h3>المشاريع المضافة</h3>
+          <div id="projectList" class="admin-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <div class="section-title">
+        <span>إدارة المقالات</span>
+        <h2>قسم إدارة المقالات</h2>
+      </div>
+      <div class="admin-grid">
+        <div class="admin-panel glass-card">
+          <h3>نموذج إضافة المقال</h3>
+          <form id="postForm" class="admin-form">
+            <input type="hidden" id="postId" value="">
+            <div class="field-group"><label for="postTitle">عنوان المقال</label><input id="postTitle" type="text" required placeholder="عنوان المقال"></div>
+            <div class="field-group"><label for="postDescription">وصف قصير</label><textarea id="postDescription" rows="3" required placeholder="وصف مختصر للمقال"></textarea></div>
+            <div class="field-group"><label for="postCategory">التصنيف</label><input id="postCategory" type="text" required placeholder="مثال: تطوير، ذكاء اصطناعي"></div>
+            <div class="field-group"><label for="postDate">تاريخ النشر</label><input id="postDate" type="date" required></div>
+            <div class="field-group"><label for="postContent">محتوى المقال</label><textarea id="postContent" rows="6" required placeholder="نص المقال الكامل"></textarea></div>
+            <div class="action-row"><button type="submit" class="btn btn-primary">إضافة المقال</button><button type="button" id="postCancel" class="btn btn-outline">إلغاء التعديل</button></div>
+          </form>
+        </div>
+        <div class="admin-card glass-card">
+          <h3>المقالات المضافة</h3>
+          <div id="postList" class="admin-table"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><p>© 2026 حمزة أبو شوارب - Web Systems & AI Solutions</p></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

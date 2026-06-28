@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المقالات</title>
+<meta name="description" content="صفحة عرض المقالات من localStorage أو المقالات الافتراضية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="index.html"><span class="brand-icon">H</span><span>حمزة أبو شوارب</span></a>
+  <button class="menu-toggle">☰</button>
+  <div class="nav-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="portfolio.html">الأعمال</a>
+  </div>
+</nav>
+<main class="section">
+  <div class="section-title reveal">
+    <span>المقالات</span>
+    <h2>مدونة المحتوى</h2>
+    <p>عرض المقالات من لوحة التحكم أو المقالات الافتراضية إذا لم توجد بيانات في localStorage.</p>
+  </div>
+  <div id="blogList" class="project-list reveal"></div>
+</main>
+<footer><p>© 2026 حمزة أبو شوارب - Web Systems & AI Solutions</p></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
